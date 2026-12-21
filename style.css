@@ -6,7 +6,13 @@ body:before{content:"";position:fixed;inset:12px;border:2px solid #d6ad4f;outlin
 .screen{display:none;min-height:min(700px,90vh);padding:clamp(24px,5vw,58px);text-align:center;border:1px solid rgba(245,212,119,.7);background:linear-gradient(145deg,rgba(8,42,119,.94),rgba(3,19,62,.96));box-shadow:0 20px 70px #0008;position:relative;overflow:hidden}
 .screen:after{content:"✦  ❄  ✦  ❄  ✦";position:absolute;bottom:15px;left:0;right:0;color:#eacb76;opacity:.5;letter-spacing:16px;pointer-events:none}
 .screen.active{display:flex;flex-direction:column;justify-content:center;align-items:center}
-#home{background:radial-gradient(ellipse at center,#1649a0 0,#08286f 55%,#03184c 100%)}
+#home{padding:0;background:#061746;aspect-ratio:16/9;min-height:0;justify-content:stretch;overflow:hidden}
+.home-art{position:absolute;inset:0;background-image:url('Prazdnik_po-sovetski_zimnee_menyu.png');background-size:cover;background-position:center;animation:artGlow 18s ease-in-out infinite alternate}
+.art-start-button{position:absolute;left:37%;top:69%;width:40%;height:17%;border:0;background:transparent;cursor:pointer;border-radius:48px;outline-offset:4px}
+.art-start-button:focus-visible{outline:3px solid #fff2cf;background:#fff2cf22}
+.home-snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 70% 22%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 43% 72%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 84% 61%,#fff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 24% 83%,#fff 50%,transparent 60%);background-size:240px 190px;opacity:.5;animation:snowDrift 12s linear infinite}
+@keyframes artGlow{from{transform:scale(1)}to{transform:scale(1.035)}}
+@keyframes snowDrift{from{background-position:0 -180px}to{background-position:40px 190px}}
 .snow{color:#f9e6aa;font-size:clamp(20px,4vw,36px);letter-spacing:15px;margin-bottom:20px;text-shadow:0 0 15px #fff}
 .seal{position:absolute;top:24px;left:24px;border:1px solid var(--gold);border-radius:50%;width:82px;height:82px;display:grid;place-content:center;font-size:10px;line-height:1.5;color:var(--gold);transform:rotate(-12deg)}
 .eyebrow{letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:12px;margin:0 0 14px}
@@ -26,4 +32,4 @@ button{font:inherit;cursor:pointer}.main-button,.gold-button{border:1px solid #f
 .controls{display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px}.text-button{background:transparent;border:0;color:#d9e5ff;text-decoration:underline;padding:12px}
 .time-board{display:grid;grid-template-columns:repeat(5,minmax(48px,1fr));gap:10px;width:min(100%,650px);margin:22px auto}
 .time-cell{aspect-ratio:1;border:1px solid var(--gold);background:linear-gradient(145deg,#1b58b0,#071c55);color:var(--gold);font-size:24px;font-weight:bold}.time-cell.used{opacity:.35;pointer-events:none}
-@media(max-width:600px){body{padding:12px}.screen{padding:28px 16px}.seal{width:58px;height:58px;font-size:8px;top:12px;left:12px}.round-grid{gap:9px}.round-card{min-height:125px;padding:12px}.round-card strong{font-size:18px}.time-board{gap:6px}.time-cell{font-size:18px}}
+@media(max-width:600px){body{padding:12px}.screen{padding:28px 16px}#home{padding:0;min-height:0}.art-start-button{left:36%;top:69%;width:42%;height:17%}.seal{width:58px;height:58px;font-size:8px;top:12px;left:12px}.round-grid{gap:9px}.round-card{min-height:125px;padding:12px}.round-card strong{font-size:18px}.time-board{gap:6px}.time-cell{font-size:18px}}
