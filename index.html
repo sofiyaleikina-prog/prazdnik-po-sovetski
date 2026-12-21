@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Праздник по-советски</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="home" class="screen active">
+      <div class="snow" aria-hidden="true">❄ ✦ ❄ ✧ ❄ ✦ ❄</div>
+      <div class="seal">НОВОГОДНИЙ<br>ВЕЧЕР</div>
+      <p class="eyebrow">интерактивная праздничная игра</p>
+      <h1>Праздник<br><span>по-советски</span></h1>
+      <p class="subtitle">Музыка, кино и воспоминания</p>
+      <button class="main-button" id="startBtn">НАЧАТЬ ИГРУ</button>
+      <p class="small-note">Собираемся, вспоминаем, угадываем!</p>
+    </section>
+
+    <section id="menu" class="screen">
+      <p class="eyebrow">выберите испытание</p>
+      <h2>Программа вечера</h2>
+      <div class="round-grid">
+        <button class="round-card" data-round="film"><span class="round-number">01</span><strong>Угадай фильм</strong><small>Раунд из первого видео</small></button>
+        <button class="round-card" data-round="time"><span class="round-number">02</span><strong>Машина времени</strong><small>Раунд из второго видео</small></button>
+        <div class="round-card locked"><span class="round-number">03</span><strong>Раунд № 3</strong><small>Добавим позже</small></div>
+        <div class="round-card locked"><span class="round-number">04</span><strong>Раунд № 4</strong><small>Добавим позже</small></div>
+      </div>
+      <button class="text-button" data-home>← На заставку</button>
+    </section>
+
+    <section id="film" class="screen">
+      <p class="eyebrow">раунд 01</p>
+      <h2>Угадай фильм</h2>
+      <p class="intro">Посмотрите задание, посоветуйтесь и назовите советский фильм.</p>
+      <div class="question-panel">
+        <div class="question-tag">ЗАДАНИЕ <span id="filmCount">1</span></div>
+        <h3 id="filmTitle">Задание ещё не добавлено</h3>
+        <p id="filmClue">Здесь появятся кадр, подсказки или видео из твоего сценария.</p>
+        <div id="filmMedia" class="media-placeholder">МЕСТО ДЛЯ КАДРА ИЛИ ВИДЕО</div>
+        <div id="filmAnswer" class="answer hidden">Ответ появится здесь.</div>
+        <button class="gold-button" id="showFilmAnswer">ПОКАЗАТЬ ОТВЕТ</button>
+      </div>
+      <div class="controls"><button class="text-button" data-menu>← К раундам</button><button class="main-button compact" id="nextFilm">СЛЕДУЮЩЕЕ ЗАДАНИЕ →</button></div>
+    </section>
+
+    <section id="time" class="screen">
+      <p class="eyebrow">раунд 02</p>
+      <h2>Машина времени</h2>
+      <p class="intro">Выберите ячейку на игровом табло и попробуйте определить год музыкального хита.</p>
+      <div id="timeBoard" class="time-board"></div>
+      <div id="timeQuestion" class="question-panel hidden">
+        <div class="question-tag" id="timeTag">МУЗЫКАЛЬНОЕ ЗАДАНИЕ</div>
+        <h3 id="timePrompt">Здесь будет музыкальный фрагмент</h3>
+        <div class="media-placeholder">МЕСТО ДЛЯ МУЗЫКИ ИЛИ ВИДЕО</div>
+        <div id="timeAnswer" class="answer hidden">Правильный год появится здесь.</div>
+        <button class="gold-button" id="showTimeAnswer">ПОКАЗАТЬ ОТВЕТ</button>
+      </div>
+      <div class="controls"><button class="text-button" data-menu>← К раундам</button></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
