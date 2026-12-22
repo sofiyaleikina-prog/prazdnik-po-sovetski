@@ -3,24 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Праздник по-советски</title>
+  <meta name="theme-color" content="#061746">
+  <title>Новый год по-советски</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <audio id="bgMusic" src="christmas-spirit(chosic.com).mp3" loop preload="auto"></audio>
   <main class="app">
-    <section id="home" class="screen active">
-      <div class="home-art" role="img" aria-label="Новогодняя заставка: Дед Мороз, Кремль и название Праздник по-советски">
-        <button class="art-start-button" id="startBtn" aria-label="Начать игру"></button>
-      </div>
-      <div class="home-snow" aria-hidden="true"></div>
+    <section id="home" class="screen active" aria-label="Заставка Новый год по-советски">
+      <div class="home-art" role="img" aria-label="Юрий Никулин, Юрий Яковлев и Людмила Гурченко на новогодней заставке"></div>
+      <div class="star-glow" aria-hidden="true"></div>
+      <div class="branch branch-left" aria-hidden="true"></div>
+      <div class="branch branch-right" aria-hidden="true"></div>
+      <div class="home-snow" id="snowLayer" aria-hidden="true"></div>
+      <button class="art-start-button" id="startBtn" aria-label="Начать игру"></button>
+      <button class="music-toggle" id="musicToggle" type="button" aria-label="Выключить музыку" title="Музыка">♫</button>
     </section>
 
     <section id="menu" class="screen">
       <p class="eyebrow">выберите испытание</p>
       <h2>Программа вечера</h2>
       <div class="round-grid">
-        <button class="round-card" data-round="film"><span class="round-number">01</span><strong>Угадай фильм</strong><small>Раунд из первого видео</small></button>
-        <button class="round-card" data-round="time"><span class="round-number">02</span><strong>Машина времени</strong><small>Раунд из второго видео</small></button>
+        <button class="round-card" data-round="film"><span class="round-number">01</span><strong>Угадай фильм по уликам</strong><small>Три фильма — три набора улик</small></button>
+        <button class="round-card" data-round="time"><span class="round-number">02</span><strong>Машина времени</strong><small>Музыкальные кассеты</small></button>
         <div class="round-card locked"><span class="round-number">03</span><strong>Раунд № 3</strong><small>Добавим позже</small></div>
         <div class="round-card locked"><span class="round-number">04</span><strong>Раунд № 4</strong><small>Добавим позже</small></div>
       </div>
@@ -29,28 +34,28 @@
 
     <section id="film" class="screen">
       <p class="eyebrow">раунд 01</p>
-      <h2>Угадай фильм</h2>
-      <p class="intro">Посмотрите задание, посоветуйтесь и назовите советский фильм.</p>
+      <h2>Угадай фильм по уликам</h2>
+      <p class="intro">Откройте три карточки с уликами, обсудите их и назовите советский фильм.</p>
       <div class="question-panel">
-        <div class="question-tag">ЗАДАНИЕ <span id="filmCount">1</span></div>
-        <h3 id="filmTitle">Задание ещё не добавлено</h3>
-        <p id="filmClue">Здесь появятся кадр, подсказки или видео из твоего сценария.</p>
-        <div id="filmMedia" class="media-placeholder">МЕСТО ДЛЯ КАДРА ИЛИ ВИДЕО</div>
+        <div class="question-tag">ФИЛЬМ <span id="filmCount">1</span> ИЗ 3</div>
+        <h3 id="filmTitle">Первый фильм — добавим позже</h3>
+        <p id="filmClue">Содержимое карточек и ответ добавим, когда согласуем фильмы.</p>
+        <div class="media-placeholder">ТРИ КАРТОЧКИ С УЛИКАМИ — ДОБАВИМ ПОЗЖЕ</div>
         <div id="filmAnswer" class="answer hidden">Ответ появится здесь.</div>
         <button class="gold-button" id="showFilmAnswer">ПОКАЗАТЬ ОТВЕТ</button>
       </div>
-      <div class="controls"><button class="text-button" data-menu>← К раундам</button><button class="main-button compact" id="nextFilm">СЛЕДУЮЩЕЕ ЗАДАНИЕ →</button></div>
+      <div class="controls"><button class="text-button" data-menu>← К раундам</button><button class="main-button compact" id="nextFilm">СЛЕДУЮЩИЙ ФИЛЬМ →</button></div>
     </section>
 
     <section id="time" class="screen">
       <p class="eyebrow">раунд 02</p>
       <h2>Машина времени</h2>
-      <p class="intro">Выберите ячейку на игровом табло и попробуйте определить год музыкального хита.</p>
+      <p class="intro">Расставьте три кассеты по годам выхода песен. Кассеты можно будет перетаскивать.</p>
       <div id="timeBoard" class="time-board"></div>
       <div id="timeQuestion" class="question-panel hidden">
-        <div class="question-tag" id="timeTag">МУЗЫКАЛЬНОЕ ЗАДАНИЕ</div>
-        <h3 id="timePrompt">Здесь будет музыкальный фрагмент</h3>
-        <div class="media-placeholder">МЕСТО ДЛЯ МУЗЫКИ ИЛИ ВИДЕО</div>
+        <div class="question-tag" id="timeTag">КАССЕТА</div>
+        <h3 id="timePrompt">Музыкальные клипы добавим позже</h3>
+        <div class="media-placeholder">МЕСТО ДЛЯ ВИДЕОКЛИПА</div>
         <div id="timeAnswer" class="answer hidden">Правильный год появится здесь.</div>
         <button class="gold-button" id="showTimeAnswer">ПОКАЗАТЬ ОТВЕТ</button>
       </div>
